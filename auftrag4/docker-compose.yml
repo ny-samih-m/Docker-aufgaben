@@ -1,0 +1,29 @@
+services:
+  dbc:
+    image: mariadb:latest
+    container_name: dbc
+    restart: unless-stopped
+    environment:
+      MARIADB_ROOT_PASSWORD: rootpass123
+      MARIADB_DATABASE: wordpress
+      MARIADB_USER: wpuser
+      MARIADB_PASSWORD: wppass123
+    volumes:
+      - /data/dbc:/var/lib/mysql
+
+  wpc:
+    image: wordpress:latest
+    container_name: wpc
+    restart: unless-stopped
+    depends_on:
+      - dbc
+    ports:
+      - "8081:80"
+    environment:
+      WORDPRESS_DB_HOST: dbc:3306
+      WORDPRESS_DB_USER: wpuser
+      WORDPRESS_DB_PASSWORD: wppass123
+      WORDPRESS_DB_NAME: wordpress
+    volumes:
+      - /data/wpc:/var/www/html
+
