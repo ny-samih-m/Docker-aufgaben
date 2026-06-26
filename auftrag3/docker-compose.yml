@@ -1,0 +1,9 @@
+services:
+  nwc:
+    image: nginx:latest
+    container_name: nwc
+    ports:
+      - "8080:80"
+    volumes:
+      - /data/nwc/site:/usr/share/nginx/html:ro
+    restart: unless-stopped
